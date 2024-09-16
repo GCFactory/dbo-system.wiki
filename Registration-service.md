@@ -4,7 +4,7 @@
 ## Таблица описания sag
 |saga uuid|status    |type      |name       |list of events|
 |:-------:|:--------:|:--------:|:---------:|:------------:|
-|char(16) |numeric(2)|numeric(2)|varchar(50)|json          |
+|char(16) |numeric(3)|numeric(3)|varchar(50)|json          |
 
 Статус имеет следующие значения:
 * 0 (undefined)
@@ -43,7 +43,7 @@
 ## Таблица событий
 |event_uuid|event_status|event_name |event_result|event_rollback_uuid|
 |:--------:|:----------:|:---------:|:----------:|:-----------------:|
-|char(16)  |numeric(2)  |varchar(64)|json        |char(16)           |
+|char(16)  |numeric(3)  |varchar(64)|json        |char(16)           |
 
 Содержит события саг.
 Статус имеет следующие значения:
