@@ -149,4 +149,4 @@
 `конец`)Завершилась обработка всех sag операции
 
 ## Пример
-![Пример работы механизма Sag](https://drive.google.com/file/d/13IP0hJkoFEAMi7Ga7Zfmu0RzspztrU2T/view?usp=sharing)
+[Пример работы механизма Sag](https://drive.google.com/file/d/13IP0hJkoFEAMi7Ga7Zfmu0RzspztrU2T/view?usp=sharing)
