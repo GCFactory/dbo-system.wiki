@@ -66,7 +66,7 @@
 В `event_required_data` лежит список необходимых полей для данного event-а. Формат следующий:
 ```yaml
 {
-  "list_of_required_fields": [
+  [
     "name_1",
     ...
     "name_n"
