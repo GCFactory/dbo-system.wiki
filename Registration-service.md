@@ -259,7 +259,12 @@
 ### Входные данные запроса
 ```json
 {
-  "user_id": "uuid"
+  "user_id": "uuid",
+  "culc_number": "...",
+  "corr_number": "...",
+  "bic": "...",
+  "cio": "...",
+  "reserve_reason": "..."
 }
 ```
 
