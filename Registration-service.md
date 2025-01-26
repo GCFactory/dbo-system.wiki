@@ -111,12 +111,14 @@
   * `Saga №1`: create_user
     * `Event-ы`: Create user
 * Add account to user (составная)
-  * `Зависимость sag`: reserve_acc -> create_acc -> open_acc_and_add_to_user
-  * `Saga №1`: reserve_acc
+  * `Зависимость sag`: check_user -> reserve_acc -> create_acc -> open_acc_and_add_to_user
+  * `Saga №1`: check_user
+    * `Event-ы`: check_user
+  * `Saga №2`: reserve_acc
     * `Event-ы`: Reserve acc
-  * `Saga №2`: create_acc
+  * `Saga №3`: create_acc
     * `Event-ы`: Create acc
-  * `Saga №3`: open_acc_and_add_to_user
+  * `Saga №4`: open_acc_and_add_to_user
     * `Event-ы`: Open acc + Add account to user
 
 ## Формирование sag дерева sag операции 
@@ -201,6 +203,7 @@
 # Уровень REST API
 ## Операции
 * Регистрация пользователя
+* Регистрация счёта пользователя
 * Узнать состояние операции
 
 ## Регистрация пользователя
@@ -239,6 +242,40 @@
 {
   "status": 202,
   "info": "operation_id(uuid)"
+}
+```
+* Ошибочный:
+```json
+{
+  "status": 400,
+  "info": "Input data validation error"
+}
+```
+
+## Регистрация счёта пользователя
+### Информация о запросе
+* **тип запроса** - POST
+* **url** - http://localhost:8080/api/v1/registration/open_account
+### Входные данные запроса
+```json
+{
+  "user_id": "uuid"
+}
+```
+
+### Возможные ответы на запрос и их статусы
+#### Статусы
+* Счёт создан - `201`
+* ошибка в данных пользователя - `400`
+* пользователь на найден - `404`
+* внутренняя ошибка сервера - `500`
+
+#### Ответы
+* Удачный:
+```json
+{
+  "status": 201,
+  "info": "account_id(uuid)"
 }
 ```
 * Ошибочный:
