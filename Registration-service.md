@@ -238,10 +238,15 @@
 
 #### Ответы
 * Удачный:
-```json
+```yaml
 {
   "status": 202,
-  "info": "operation_id(uuid)"
+  "info": "operation_id(uuid)",
+  "additional_info": { # не является обязательным
+    "...": "...",
+    ...
+    "...": ...
+  },
 }
 ```
 * Ошибочный:
@@ -311,10 +316,13 @@
 
 #### Ответы
 * Удачный:
-```json
+```yaml
 {
   "status": 200,
-  "info": "in process"
+  "info": "in process",
+  "additional_info": { # может и отсутствовать
+    ...
+  }
 }
 ```
 * Ошибочный:
