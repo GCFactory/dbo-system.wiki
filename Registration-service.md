@@ -120,6 +120,30 @@
     * `Event-ы`: Create acc
   * `Saga №4`: open_acc_and_add_to_user
     * `Event-ы`: Open acc + Add account to user
+* Add accoun cache (составная)
+  * `Зависимость sag`: check_user->get_account_data->add_account_cache
+  * `Saga №1`: check_user
+    * `Event-ы`: get_user_data
+  * `Saga №2`: get_account_data
+    * `Event-ы`: get_account_data
+  * `Saga №3`: add_account_cache
+    * `Event-ы`: add_account_cache
+* Width accoun cache (составная)
+  * `Зависимость sag`: check_user->get_account_data->width_account_cache
+  * `Saga №1`: check_user
+    * `Event-ы`: get_user_data
+  * `Saga №2`: get_account_data
+    * `Event-ы`: get_account_data
+  * `Saga №3`: width_account_cache
+    * `Event-ы`: width_account_cache
+* Close account (составная)
+  * `Зависимость sag`: check_user->get_account_data->close_account
+  * `Saga №1`: check_user
+    * `Event-ы`: get_user_data
+  * `Saga №2`: get_account_data
+    * `Event-ы`: get_account_data
+  * `Saga №3`: close_account
+    * `Event-ы`: close_account
 
 ## Формирование sag дерева sag операции 
 Структура одноименных с операцией Sag внутри сервиса будет представляться в виде уровней дерева:
