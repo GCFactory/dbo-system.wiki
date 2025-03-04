@@ -170,6 +170,8 @@
             "registration_adress": "..."
         },
         "user_inn": "...",
+        "user_id": "...",
+        "user_login": "...",
         "accounts": [
             "...",
             ...
