@@ -2,11 +2,11 @@
 Непосредственным назначением TOTP сервиса является работа с TOTP кодами. С помощью данного сервиса осуществляется создание TOTP аккаунта, его дезактивация, активация, проверка правильности TOTP кода для заданного пользователя.
 
 # Выполняемые функции
-* [Создание TOTP аккаунта](https://github.com/GCFactory/dbo-system/wiki/TOTP#%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-totp-%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%D0%B0-enroll "TOTP Enroll")
-* [Проверка TOTP кода](https://github.com/GCFactory/dbo-system/wiki/TOTP#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-totp-%D0%BA%D0%BE%D0%B4%D0%B0-validate "TOTP Validate")
-* [Дезактивация TOTP аккаунта](https://github.com/GCFactory/dbo-system/wiki/TOTP#%D0%B4%D0%B5%D0%B7%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D1%8F-totp-%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%D0%B0-disable "TOTP Disable")
-* [Активация TOTP аккаунта](https://github.com/GCFactory/dbo-system/wiki/TOTP#%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D1%8F-totp-%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%D0%B0-enable "TOTP Enable")
-* [Верификация TOTP URL](https://github.com/GCFactory/dbo-system/wiki/TOTP#%D0%B2%D0%B5%D1%80%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F-totp-url-verify "TOTP Verify")
+* Создание TOTP аккаунта
+* Проверка TOTP кода
+* Дезактивация TOTP аккаунта
+* Активация TOTP аккаунта
+* Верификация TOTP URL
 
 ## Создание TOTP аккаунта (Enroll)
 Для выполнения работы данной функции необходимы ***название аккаунта пользователя*** и ***ID пользователя***, для которого будет создаваться TOTP аккаунт.<br>После создания аккаунта выдаётся ***TOTP URL***, который затем можно использовать для привязки к мобильным приложениям генерации TOTP кодов, такие как Google Auth. или Microsoft Auth.<br>Вместе с URL выдаётся ***TOTP ID***, для возможности привязки TOTP аккаунта внешними сервисами.
