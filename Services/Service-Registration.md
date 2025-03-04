@@ -98,12 +98,18 @@
 # Механизм sag
 ## Список названий event-ов
 * Сервис счетов
-  * Reserve account
-  * Create acccount
-  * Open account
+	* Reserve account
+	* Create acccount
+	* Open account
+	* closse account 
+	* get_account_data
 * Сервис пользователей
-  * Create user
-  * Add account to user
+	* Create user
+	* Add account to user
+	* get_user_data
+	* check_user_password
+	* update_user_password
+	* get_user_data_by_login
 
 ## Список выполняемых операция и sag в них с event-ми
 * Create user (простая)
@@ -154,6 +160,18 @@
     * `Event-ы`: get_user_data
   * `Saga №2`: get_account_data
     * `Event-ы`: get_account_data
+* Update_user_password
+	* `Зависимость sag`: update_user_password
+	* `Saga №1`: update_user_password
+		* `Event-ы`: update_user_password
+* Get_user_data_by_login
+	* `Зависимость sag`: get_user_data_by_login
+	* `Saga №1`: get_user_data_by_login
+		* `Event-ы`: get_user_data_by_login
+* Check_user_password
+	* `Зависимость sag`: check_user_password
+	* `Saga №1`: check_user_password
+		* `Event-ы`: check_user_password
 
 ## Формирование sag дерева sag операции 
 Структура одноименных с операцией Sag внутри сервиса будет представляться в виде уровней дерева:
@@ -243,6 +261,9 @@
 * Пополнение счёта
 * получить данные пользователя
 * получить данные счёта
+* обновить пароль пользователя
+* получить данные пользователя по логину
+* проверить пароль пользователя
 * Узнать состояние операции
 
 ## Регистрация пользователя
@@ -252,20 +273,24 @@
 ### Входные данные запроса
 ```json
 {
-  "user_inn": "01234567890123456789",
-  "passport": {
-    "series": "0123",
-    "number": "012345",
-    "name": "...",
-    "surname": "...",
-    "patronymic": "...",
-    "birth_date": "01-01-2001 01:01:01",
-    "birth_location": "...",
-    "pick_up_point": "...",
-    "authority": "012-345",
-    "authority_date": "01-01-2001 01:01:01",
-    "registration_address": "...",
-  }
+	"user_inn": "01234567890123456789",
+	"passport": {
+		"series": "0123",
+		"number": "012345",
+		"name": "...",
+		"surname": "...",
+		"patronymic": "...",
+		"birth_date": "01-01-2001 01:01:01",
+		"birth_location": "...",
+		"pick_up_point": "...",
+		"authority": "012-345",
+		"authority_date": "01-01-2001 01:01:01",
+		"registration_address": "...",
+	}, 
+	"user_data": {
+		"login": "...",
+		"password": "..."
+	}
 }
 ```
 
@@ -531,6 +556,110 @@
 * удачный ответ (операция выполняется) - `202`
 * ошибка в данных пользователя - `400`
 * нет указанного пользователя или счёта - `404`
+* внутренняя ошибка сервера - `500`
+
+#### Ответы
+* Удачный:
+```yaml
+{
+  "status": 202,
+  "info": "operation uuid"
+}
+```
+* Ошибочный:
+```json
+{
+  "status": 400,
+  "info": "Input data validation error"
+}
+```
+
+## Обновить пароль пользователя
+### Информация о запросе
+* **тип запроса** - POST
+* **url** - http://localhost:8080/api/v1/registration/update_password
+### Входные данные запроса
+```yaml
+{
+  "user_id": "uuid",
+  "new_password": "..."
+}
+```
+
+### Возможные ответы на запрос и их статусы
+#### Статусы
+* удачный ответ (операция выполняется) - `202`
+* ошибка в данных пользователя - `400`
+* нет указанного пользователя - `404`
+* внутренняя ошибка сервера - `500`
+
+#### Ответы
+* Удачный:
+```yaml
+{
+  "status": 202,
+  "info": "operation uuid"
+}
+```
+* Ошибочный:
+```json
+{
+  "status": 400,
+  "info": "Input data validation error"
+}
+```
+
+## Получить данные пользователя по логину
+### Информация о запросе
+* **тип запроса** - POST
+* **url** - http://localhost:8080/api/v1/registration/user_data_by_login
+### Входные данные запроса
+```yaml
+{
+  "user_login": "..."
+}
+```
+
+### Возможные ответы на запрос и их статусы
+#### Статусы
+* удачный ответ (операция выполняется) - `202`
+* ошибка в данных пользователя - `400`
+* нет указанного пользователя - `404`
+* внутренняя ошибка сервера - `500`
+
+#### Ответы
+* Удачный:
+```yaml
+{
+  "status": 202,
+  "info": "operation uuid"
+}
+```
+* Ошибочный:
+```json
+{
+  "status": 400,
+  "info": "Input data validation error"
+}
+```
+
+## Проверить пароль пользователя
+### Информация о запросе
+* **тип запроса** - POST
+* **url** - http://localhost:8080/api/v1/registration/check_password
+### Входные данные запроса
+```yaml
+{
+  "user_id": "uuid",
+  "password": "..."
+}
+```
+
+### Возможные ответы на запрос и их статусы
+#### Статусы
+* удачный ответ (операция выполняется) - `202`
+* ошибка в данных пользователя - `400`
+* нет указанного пользователя - `404`
 * внутренняя ошибка сервера - `500`
 
 #### Ответы
