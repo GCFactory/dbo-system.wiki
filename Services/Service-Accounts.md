@@ -143,14 +143,15 @@
 # Реализация
 ## БД
 ### Таблица счетов (accounts)
-|acc_uuid|acc_status|acc_culc_number|acc_corr_number|acc_bic|acc_cio|acc_money_value|acc_money_amount|
-|:------:|:--------:|:-------------:|:-------------:|:-----:|:-----:|:-------------:|:--------------:|
-|char(16)|numeric(3)|       char(20)|       char(20)|char(9)|char(9)|     numeric(3)|   numeric(34,4)|
+|acc_uuid|acc_status|acc_name|acc_culc_number|acc_corr_number|acc_bic|acc_cio|acc_money_value|acc_money_amount|
+|:------:|:--------:|:------:|:-------------:|:-------------:|:-----:|:-----:|:-------------:|:--------------:|
+|char(16)|numeric(3)|char(64)|       char(20)|       char(20)|char(9)|char(9)|     numeric(3)|   numeric(34,4)|
 
 **ИНН должен храниться в данных у пользователя.**<br>
 Описание полей:
 * `acc_uuid` - uuid счёта
 * `acc_status` - статус счёта
+* `acc_name` - название счёта
 * `acc_culc_number` - расчётный номер
 * `acc_corr_number` - корреспондентский номер
 * `acc_bic` - БИК
@@ -193,6 +194,7 @@
   "saga_uuid": "...",
   "operation_name": "...",
   "account_data": {
+    "acc_name": "...",
     "culc_number": "...",
     "corr_number": "...",
     "bic": "...",
@@ -247,6 +249,7 @@
       "cio": "...",
       "reserve_reason": "..."
     },
+    "acc_name": "...",
     "acc_status": 0,          # целое число
     "acc_money_value": 0,     # целое число
     "acc_money_amount": 0     # число с плавающей запятой
