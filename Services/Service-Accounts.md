@@ -243,13 +243,13 @@
   "operation_name": "...",
   "acc_data": {
     "acc_details": {
+      "acc_name": "...",
       "culc_number": "...",
       "corr_number": "...",
       "bic": "...",
       "cio": "...",
       "reserve_reason": "..."
     },
-    "acc_name": "...",
     "acc_status": 0,          # целое число
     "acc_money_value": 0,     # целое число
     "acc_money_amount": 0     # число с плавающей запятой
