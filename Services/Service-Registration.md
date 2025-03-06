@@ -328,12 +328,13 @@
 ### Входные данные запроса
 ```json
 {
-  "user_id": "uuid",
-  "culc_number": "...",
-  "corr_number": "...",
-  "bic": "...",
-  "cio": "...",
-  "reserve_reason": "..."
+	"user_id": "uuid",
+	"acc_name": "...",
+	"culc_number": "...",
+	"corr_number": "...",
+	"bic": "...",
+	"cio": "...",
+	"reserve_reason": "..."
 }
 ```
 
