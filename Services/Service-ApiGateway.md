@@ -117,7 +117,7 @@
 
 ## вход пользователя
 ### Информация о запросе
-* тип запроса - `POST`
+* тип запроса - `GET`
 * URL - http://localhost:8080/api/v1/api_gateway/sign_in/sign_in
 ### Входные данные запроса
 ```json
@@ -142,7 +142,7 @@
 
 ## регистрация пользователя
 ### Информация о запросе
-* тип запроса - `POST`
+* тип запроса - `GET`
 * URL - http://localhost:8080/api/v1/api_gateway/sign_up/sign_up
 ### Входные данные запроса
 ```json
@@ -215,7 +215,7 @@
 
 ## создание счёта
 ### Информация о запросе
-* тип запроса - `POST`
+* тип запроса - `GET`
 * URL - http://localhost:8080/api/v1/api_gateway/open_account/open_account
 ### Входные данные запроса
 ```json
@@ -251,7 +251,7 @@
 
 ## закрытие счёта
 ### Информация о запросе
-* тип запроса - `POST`
+* тип запроса - `GET`
 * URL - http://localhost:8080/api/v1/api_gateway/close_account/close_account
 ### Входные данные запроса
 ```json
@@ -299,7 +299,7 @@
 
 ## пополнение счёта
 ### Информация о запросе
-* тип запроса - `POST`
+* тип запроса - `GET`
 * URL - http://localhost:8080/api/v1/api_gateway/adding_account/adding_account
 ### Входные данные запроса
 ```json
@@ -332,7 +332,7 @@
 
 ## снятие денег со счёта
 ### Информация о запросе
-* тип запроса - `POST`
+* тип запроса - `GET`
 * URL - http://localhost:8080/api/v1/api_gateway/width_account/width_account
 ### Входные данные запроса
 ```json
