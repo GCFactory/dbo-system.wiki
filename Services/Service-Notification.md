@@ -77,7 +77,15 @@
 ```
 
 ## Ошибки
-`Пока не описано`
+* `001` - repo.ErrorNoUserSettingsFound
+* `101` - usecase.ErrorUserNotFound
+* `110` - usecase.ErrorUserSettingsAlreadyExist
+* `120` - usecase.ErrorNoUserIdHeader
+* `130` - usecase.ErrorNoNotificationLvlHeader
+* `140` - usecase.ErrorInvalidNotificationLvl
+* `201` - grpc.ErrorNoUserEmail
+* `210` - grpc.ErrorUnknownOperationType
+* `220` - grpc.ErrorInvalidInputData
 
 ## Выполняемые запросы
 * Добавить настройки пользователя
@@ -93,7 +101,10 @@
 * Ответ на данный запрос:
   * `выходные`
 * Возможные статусы в ошибочном результате:
-  * `пока статусы не определены`
+  * `110`
+  * `201`
+  * `210`
+  * `220`
 
 ### Удалить настройки пользователя
 * Наименование запроса
@@ -105,7 +116,11 @@
 * Ответ на данный запрос:
   * `выходные`
 * Возможные статусы в ошибочном результате:
-  * `пока статусы не определены`
+  * `001`
+  * `101`
+  * `201`
+  * `210`
+  * `220`
 
 # RestAPI
 ## Список запросов
