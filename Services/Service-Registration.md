@@ -122,12 +122,17 @@
 	* check_user_password
 	* update_user_password
 	* get_user_data_by_login
+* Сервис уведомлений
+  * add_user
+  * remove_user
 
 ## Список выполняемых операция и sag в них с event-ми
-* Create user (простая)
-  * `Зависимость sag`: create_user
+* Create user (составная)
+  * `Зависимость sag`: create_user->add_user
   * `Saga №1`: create_user
     * `Event-ы`: Create user
+  * `Saga №2`: add_user
+    * `Event-ы`: add_user
 * Add account to user (составная)
   * `Зависимость sag`: check_user -> reserve_acc -> create_acc -> open_acc_and_add_to_user
   * `Saga №1`: check_user
