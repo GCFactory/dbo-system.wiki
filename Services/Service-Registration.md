@@ -310,6 +310,7 @@
 		"login": "...",
 		"password": "..."
 	}
+  "user_email": "..."
 }
 ```
 
