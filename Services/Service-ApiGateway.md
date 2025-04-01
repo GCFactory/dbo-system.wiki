@@ -160,7 +160,8 @@
     "passport_authority": "012-345",
     "passport_authority_date": "01-01-2001 01:01:01",
     "passport_registration_address": "...",
-    "inn": "..."
+    "inn": "...",
+  "email": "..."
 }
 ```
 ### Возможные ответы
