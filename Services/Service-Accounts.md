@@ -491,12 +491,16 @@
 * удачные:
 ```json
 {
-    "acc_name": "...",
-    "culc_number": "...",
-    "corr_number": "...",
-    "bic": "...",
-    "cio": "...",
-    "reserve_reason": "..."
+  "acc_uuid": "...",
+  "acc_name": "...",
+  "acc_status": 30,
+  "acc_culc_number": "...",
+  "acc_corr_number": "...",
+  "acc_bic": "...",
+  "acc_cio": "...",
+  "acc_money_value": 0,
+  "acc_money_amount": 0,
+  "reserve_reason": "..."
 }
 ```
 * ошибочные:
